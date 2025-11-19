@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Question Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    input[type=radio] {
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0078ff;
+      color: white;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>5 Question Quiz About BB</h2>
+
+    <div class="question" id="q1">
+      <p>1. Favorite color?</p>
+      <input type="radio" name="q1" value="0"> Black<br>
+      <input type="radio" name="q1" value="1"> Blue<br>
+      <input type="radio" name="q1" value="0"> Purple
+    </div>
+
+    <div class="question" id="q2">
+      <p>2. Favorite flower?</p>
+      <input type="radio" name="q2" value="1"> Tulips<br>
+      <input type="radio" name="q2" value="0"> Sunflower<br>
+      <input type="radio" name="q2" value="0"> Lilly
+    </div>
+
+    <div class="question" id="q3">
+      <p>3. How many husbands do i have?</p>
+      <input type="radio" name="q3" value="1"> too many<br>
+      <input type="radio" name="q3" value="0"> few<br>
+      <input type="radio" name="q3" value="0"> Less then 5
+    </div>
+
+    <div class="question" id="q4">
+      <p>4. Place i wanna visit?</p>
+      <input type="radio" name="q4" value="0"> Japan<br>
+      <input type="radio" name="q4" value="1"> Shanghai<br>
+      <input type="radio" name="q4" value="0"> Korea
+    </div>
+
+    <div class="question" id="q5">
+      <p>5. Favorite animal?</p>
+      <input type="radio" name="q5" value="0"> Penguin<br>
+      <input type="radio" name="q5" value="1"> Panda<br>
+      <input type="radio" name="q5" value="0"> Pig
+    </div>
+
+    <button onclick="checkAnswers()">Submit</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      let score = 0;
+      for (let i = 1; i <= 5; i++) {
+        const answer = document.querySelector(`input[name='q${i}']:checked`);
+        const questionDiv = document.getElementById(`q${i}`);
+        questionDiv.style.backgroundColor = '';
+        if (answer) {
+          if (answer.value === "1") {
+            score++;
+            questionDiv.style.backgroundColor = '#c8e6c9'; // green for correct
+          } else {
+            questionDiv.style.backgroundColor = '#ffcdd2'; // red for wrong
+          }
+        } else {
+          questionDiv.style.backgroundColor = '#fff9c4'; // yellow if not answered
+        }
+      }
+      document.getElementById('result').innerText = `You scored ${score} / 5`;
+    }
+  </script>
+</body>
+</html>
